@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тренажёр: звонок в скорую</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand" aria-label="В стиле Российского Красного Креста (неофициально)">
+        <div class="brand__mark" aria-hidden="true">
+          <div class="brand__cross"></div>
+        </div>
+        <div class="brand__text">
+          <div class="brand__title">Тренажёр звонка в скорую</div>
+          <div class="brand__sub">Учебная имитация диалога с диспетчером</div>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <label class="select">
+          <span class="select__label">Сценарий</span>
+          <select id="scenarioSelect" class="select__control" aria-label="Выбор сценария"></select>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card call" aria-label="Экран звонка">
+        <div class="call__status">
+          <div class="badge" id="callBadge">Не в звонке</div>
+          <div class="timer" id="callTimer" aria-label="Таймер звонка">00:00</div>
+        </div>
+
+        <div class="call__screen">
+          <div class="call__ring">
+            <div class="ring__dot"></div>
+            <div class="ring__dot"></div>
+            <div class="ring__dot"></div>
+          </div>
+          <div class="call__title" id="callTitle">Готовы потренироваться?</div>
+          <div class="call__subtitle" id="callSubtitle">
+            Нажмите «Позвонить», затем отвечайте голосом или текстом.
+          </div>
+        </div>
+
+        <div class="call__actions">
+          <button id="callBtn" class="btn btn--primary" type="button">Позвонить</button>
+          <button id="hangBtn" class="btn btn--ghost" type="button" disabled>Завершить</button>
+          <button id="repeatBtn" class="btn btn--ghost" type="button" disabled>Повторить фразу</button>
+        </div>
+
+        <div class="call__settings">
+          <label class="toggle">
+            <input id="modeVoice" type="radio" name="inputMode" value="voice" checked />
+            <span>Голосом</span>
+          </label>
+          <label class="toggle">
+            <input id="modeText" type="radio" name="inputMode" value="text" />
+            <span>Текстом (тест)</span>
+          </label>
+
+          <label class="toggle toggle--right">
+            <input id="autoListen" type="checkbox" checked />
+            <span>Авто-слушать после реплики</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card dialog" aria-label="Диалог">
+        <div class="dialog__header">
+          <div>
+            <div class="dialog__title">Диалог</div>
+            <div class="dialog__hint" id="stepHint">Подсказки появятся здесь.</div>
+          </div>
+          <div class="dialog__mic" id="micState" aria-label="Состояние микрофона">
+            Микрофон: —
+          </div>
+        </div>
+
+        <div class="diag" id="diag" aria-label="Диагностика распознавания" hidden>
+          <div class="diag__title">Диагностика</div>
+          <div class="diag__row">
+            <span class="diag__k">ASR</span>
+            <span class="diag__v" id="diagAsr">—</span>
+          </div>
+          <div class="diag__row">
+            <span class="diag__k">Распознано</span>
+            <span class="diag__v" id="diagHeard">—</span>
+          </div>
+          <div class="diag__row">
+            <span class="diag__k">Проверка шага</span>
+            <span class="diag__v" id="diagCheck">—</span>
+          </div>
+        </div>
+
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+        <div class="compose">
+          <textarea
+            id="textInput"
+            class="compose__input"
+            rows="2"
+            placeholder="Введите ответ (для теста)…"
+            disabled
+          ></textarea>
+          <div class="compose__actions">
+            <button id="sendTextBtn" class="btn btn--secondary" type="button" disabled>
+              Отправить
+            </button>
+            <button id="listenBtn" class="btn btn--secondary" type="button" disabled>
+              Слушать
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card info" aria-label="Правила и заметки">
+        <div class="info__title">Важно</div>
+        <ul class="info__list">
+          <li>
+            Это учебная имитация. Для распознавания речи браузер обычно требует
+            <b>HTTPS</b> или <b>localhost</b>.
+          </li>
+          <li>
+            В некоторых браузерах распознавание речи может быть недоступно — тогда используйте режим
+            <b>«Текстом»</b>.
+          </li>
+          <li>
+            Проверка ответа сейчас “правиловая” (ключевые слова). Позже можно усилить
+            проверку смыслом через ИИ — если понадобится.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Сделано как прототип учебного тренажёра.</span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
